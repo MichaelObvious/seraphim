@@ -23,8 +23,8 @@ def morning(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
 <p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
 <p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
 <p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
@@ -35,7 +35,7 @@ def morning(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
-<p>{gospel_text.replace('\n', '<br/>')}</p><br/>
+<p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
@@ -50,8 +50,8 @@ def midday(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
 <p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
 <p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
 <p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
@@ -62,7 +62,7 @@ def midday(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>LETTURA [{apostle}]</h2>
-<p>{apostle_text.replace('\n', '<br/>')}</p><br/>
+<p>{apostle_text.replace('\n', '</p><p>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
@@ -76,8 +76,8 @@ def evening(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
 <p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
 <p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
 <p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
@@ -88,7 +88,7 @@ def evening(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
-<p>{gospel_text.replace('\n', '<br/>')}</p><br/>
+<p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """

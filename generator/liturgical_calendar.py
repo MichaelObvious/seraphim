@@ -810,10 +810,14 @@ class LiturgicalCalendar:
         self.sundays_and_feasts_dict: dict[date, str] = dict(self.sundays_and_feasts)
         
         snf_count = len(self.sundays_and_feasts_dict)
-        self.GOSPELS_PERICOPES_TABLE = make_table(gospels_pericopes, (date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count, f"daily gospel pericopes [{year}]", force_break=different_books)
+        free_days = (date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count
+        self.GOSPELS_PERICOPES_TABLE = make_table(gospels_pericopes, free_days, f"daily gospel pericopes [{year}]", force_break=different_books)
         nt_pericopes_this_year = nt_pericopes_II if year % 2 == 0 else nt_pericopes_I
-        self.NT_PERICOPES_TABLE = make_table(nt_pericopes_this_year, (date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count, f"daily nt pericopes [{year}]", force_break=different_books)
-        self.PSALMS_PERICOPES_TABLE = make_table(psalms_pericopes*4, ((date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count)*3, f"daily psalm pericopes [{year}]", force_break=different_psalms, should_rebalance=True)
+        self.NT_PERICOPES_TABLE = make_table(nt_pericopes_this_year, free_days, f"daily nt pericopes [{year}]", force_break=different_books)
+        
+        self.PSALMS_PERICOPES_TABLE = make_table(psalms_pericopes, (free_days//4)*3, f"daily psalm pericopes (1/4) [{year}]", force_break=different_psalms, should_rebalance=True)*3
+        self.PSALMS_PERICOPES_TABLE += make_table(psalms_pericopes, (free_days - (free_days//4)*3)*3, f"daily psalm pericopes (rem) [{year}]", force_break=different_psalms, should_rebalance=True)
+        assert len(self.PSALMS_PERICOPES_TABLE) == free_days*3
     
     def populate_feast_dates(self):
         XMAS = christmas(self.year)
