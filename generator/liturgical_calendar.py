@@ -392,6 +392,7 @@ SUNDAYS_AND_FEAST_GOSPELS = {'A':
        'SF': 'Lc 2, 22-40',
        'SPP': 'Mt 16, 13-19',
        'ST': 'Mt 28, 16-20',
+       'STJ': 'Mt 1, 16.18-21.24a',
        'TSF': 'Mc 9, 2-10',
        'VS': 'Gv 18, 1 - 19, 42',
        'XMAS': 'Gv 1, 1-18',
@@ -873,8 +874,11 @@ class LiturgicalCalendar:
         current += timedelta(7-current.isoweekday())
         assert current.isoweekday() == 7
         if date(self.year, 1, 2) <= current <= date(self.year, 1, 5):
-            assert current not in dates_dict
+            assert current not in dates_dict, f"{dates_dict[current]} is already there!"
             dates_dict[current] = '2N'
+            current += timedelta(7)
+        
+        if current in dates_dict:
             current += timedelta(7)
         dates_dict[current] = 'BD'
         
@@ -961,8 +965,8 @@ class LiturgicalCalendar:
         if date(self.year, 1, 2) <= current <= date(self.year, 1, 5):
             dates_dict[current] = 'II dopo Natale'
             current += timedelta(7)
-        assert current not in dates_dict
-
+        if current in dates_dict:
+            current += timedelta(7)
         dates_dict[current] = 'Battesimo del Signore'
         
         if True: # Ordinary time

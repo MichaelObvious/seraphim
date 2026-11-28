@@ -21,14 +21,14 @@ function setActive(elements, activeEl) {
 var cachedFetches = new Map();
 
 async function cachedFetch(path) {
-    console.log(`loading ${path}`);
+    // console.log(`loading ${path}`);
     const res = await fetch(path);
     return {ok: res.ok, html: await res.text()};
-    if (!cachedFetches.has(path) || !cachedFetches.get(path).ok) {
-        const res = await fetch(path);
-        cachedFetches.set(path, {ok: res.ok, html: await res.text()});
-    }
-    return cachedFetches.get(path);
+    // if (!cachedFetches.has(path) || !cachedFetches.get(path).ok) {
+    //     const res = await fetch(path);
+    //     cachedFetches.set(path, {ok: res.ok, html: await res.text()});
+    // }
+    // return cachedFetches.get(path);
 }
 
 // Load external HTML
@@ -41,7 +41,7 @@ async function loadContent(path) {
     }
 }
 
-async function loadTitle(path) {
+async function loadTitle() {
     try {
         const today = new Date();
         const path = `pages/titles/${today.getFullYear()}/${(today.getMonth()+1).toString().padStart(2, "0")}_${today.getDate().toString().padStart(2, "0")}-title.html`
@@ -105,7 +105,7 @@ tabs.forEach(tab => {
             subnav.style.display = "none";
             daytitle.innerHTML = `<h1><i>Seraphim</i></h1>`;
 
-            content.innerHTML = loadContent("pages/about.html");
+            loadContent("pages/about.html");
 
         } else if (selected === "settimana") {
             subnav.style.display = "none";
@@ -131,5 +131,18 @@ window.addEventListener("load", () => {
     const currentTime = getTimeOfDay();
     loadTitle();
     document.querySelector(`[data-sub="${currentTime}"]`).click();
+
+    const today = new Date();
+    
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+
+        ["morning", "midday", "evening"].forEach(
+            (day_part, _i) => 
+                cachedFetch(`pages/daytime/${date.getFullYear()}/${(date.getMonth()+1).toString().padStart(2, "0")}_${date.getDate().toString().padStart(2, "0")}-${day_part}.html`)
+        );
+        
+    }
 });
 

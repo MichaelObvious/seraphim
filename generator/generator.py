@@ -5,15 +5,6 @@ from liturgical_calendar import CALENDARS as cals
 from books import get_book_text
 from pathlib import Path
 
-YEAR = date.today().year
-if len(argv) > 1:
-    try:
-        YEAR = int(argv[1])
-    except:
-        pass
-
-START_DATE = date(YEAR, 1, 1)
-END_DATE = date(YEAR+1, 1, 1)
 
 def day_title(d: date) -> str:
     day_name = cals.get_day_name(d)
@@ -44,7 +35,7 @@ def morning(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
-<p>{gospel_text}</p><br/>
+<p>{gospel_text.replace('\n', '<br/>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
@@ -71,7 +62,7 @@ def midday(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>LETTURA [{apostle}]</h2>
-<p>{apostle_text}</p><br/>
+<p>{apostle_text.replace('\n', '<br/>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
@@ -97,7 +88,7 @@ def evening(d: date) -> str:
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
-<p>{gospel_text}</p><br/>
+<p>{gospel_text.replace('\n', '<br/>')}</p><br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
@@ -113,13 +104,24 @@ def dump_to(path: str, content: str):
     with open(path, 'w') as f:
         f.write(content)
 
-curr_date = START_DATE
-while curr_date < END_DATE:
-    dump_to(f"./pages/titles/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-title.html", day_title(curr_date))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-morning.html", morning(curr_date))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date))
-    if cals.is_feast(curr_date):
-        dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date, START_DATE))
+if __name__ == '__main__':
+    YEAR = date.today().year
+    if len(argv) > 1:
+        try:
+            YEAR = int(argv[1])
+        except:
+            pass
 
-    curr_date += timedelta(1)
+    START_DATE = date(YEAR, 1, 1)
+    END_DATE = date(((YEAR//5)+1)*5+1, 1, 1)
+    
+    curr_date = START_DATE
+    while curr_date < END_DATE:
+        dump_to(f"./pages/titles/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-title.html", day_title(curr_date))
+        dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-morning.html", morning(curr_date))
+        dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date))
+        dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date))
+        if cals.is_feast(curr_date):
+            dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date, START_DATE))
+
+        curr_date += timedelta(1)
