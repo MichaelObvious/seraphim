@@ -15,7 +15,7 @@ def day_title(d: date) -> str:
 
 
 def morning(d: date) -> str:
-    gospel = merge_bible_citations(cals.get_gospel_of_day(d, True))
+    gospel = merge_bible_citations(cals.get_gospel_of_day(d, False))
     gospel_text = get_book_text(gospel)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 0))
     psalms_text = get_book_text(psalms)
