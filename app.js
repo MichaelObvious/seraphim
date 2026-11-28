@@ -142,7 +142,7 @@ window.addEventListener("load", () => {
             (day_part, _i) => 
                 cachedFetch(`pages/daytime/${date.getFullYear()}/${(date.getMonth()+1).toString().padStart(2, "0")}_${date.getDate().toString().padStart(2, "0")}-${day_part}.html`)
         );
-        
+        cachedFetch("pages/about.html")
     }
 });
 
