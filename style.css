@@ -125,3 +125,28 @@ p + p {
   text-indent: 2em;
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  .site-title {
+    font-size: 30px;
+    margin: 24px 0;
+  }
+
+  .day-title {
+    font-size: 18px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  .main-nav button,
+  .sub-nav button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
