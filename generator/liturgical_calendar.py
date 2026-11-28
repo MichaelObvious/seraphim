@@ -1,11 +1,22 @@
 from datetime import date, timedelta
 
-EASTER_DATES = {
-    2024: date(2024, 3, 31),
-    2025: date(2025, 4, 20),
-    2026: date(2026, 4, 5),
-    2027: date(2027, 3, 28),
-}
+from books import matins_gospels, gospels_pericopes, make_table, different_books, nt_pericopes_I, nt_pericopes_II, psalms_pericopes, different_psalms
+
+def easter(year: int) -> date:
+    """Gregorian Easter (Meeus/Jones/Butcher)."""
+    a = year % 19
+    b, c = divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month, day = divmod(h + l - 7 * m + 114, 31)
+    return date(year, month, day + 1)
+
+EASTER_DATES = {y: easter(y) for y in range(2000, 2101)}
 
 SUNDAYS_AND_FEAST_NT_READINGS = {'A': {'10TO': 'Rm 4, 18-25',
        '11TO': 'Rm 5, 6-11',
@@ -463,11 +474,232 @@ SUNDAYS_AND_FEAST_GOSPELS = {'A':
        'MC': 'Mt 6, 1-6.16-18'}
 }
 
+# Psalms that are identical in all three years
+_COMMON_PSALMS = {
+    '2N':   'Sal 147, 12-13.14-15.19-20',
+    'AD':   'Sal 47, 2-3.6-7.8-9',                    # Ascension
+    'AM':   'Sal 45, 10.11.12.16',                    # Assumption, Day
+    'ANN':  'Sal 40, 7-8a.8b-9.10.11',
+    'CAND': 'Sal 24, 7.8.9.10',
+    'E':    'Sal 72, 1-2.7-8.10-11.12-13',
+    'EC':   'Sal 78, 1bc-2.34-35.36-37.38',
+    'GS':   'Sal 116, 12-13.15-16.17-18',
+    'IC':   'Sal 98, 1.2-3ab.3cd-4',
+    'MC':   'Sal 51, 3-4.5-6ab.12-13.14+17',
+    'MSMD': 'Sal 67, 2-3.5.6+8',
+    'NIB':  'Sal 139, 1b-3.13-14ab.14c-15',           # Day
+    'NVM':  'Sal 13, 6ab.6c',
+    'OS':   'Sal 24, 1bc-2.3-4ab.5-6',
+    'PLM':  'Sal 22, 8-9.17-18.19-20.23-24',
+    'PSQ':  'Sal 118, 1-2.16-17.22-23',
+    'PTK':  'Sal 104, 1+24.29-30.31+34',              # Day
+    'SPP':  'Sal 34, 2-3.4-5.6-7.8-9',                # Day
+    'STJ':  'Sal 89, 2-3.4-5.27+29',
+    'TSF':  'Sal 97, 1-2.5-6.9',
+    'VS':   'Sal 31, 2+6.12-13.15-16.17+25',
+    'XMAS': 'Sal 98, 1.2-3a.3b-4.5-6',                # Day
+}
+
+RESPONSORIAL_PSALMS = {
+    'A': {
+        **_COMMON_PSALMS,
+        # Advent
+        '1AD': 'Sal 122, 1-2.3-4a.4b-5.6-7.8-9',
+        '2AD': 'Sal 72, 1-2.7-8.12-13.17',
+        '3AD': 'Sal 146, 6c-7.8-9a.9b-10',
+        '4AD': 'Sal 24, 1-2.3-4.5-6',
+        # Lent
+        '1Q':  'Sal 51, 3-4.5-6.12-13.14+17',
+        '2Q':  'Sal 33, 4-5.18-19.20+22',
+        '3Q':  'Sal 95, 1-2.6-7b.7c-9',
+        '4Q':  'Sal 23, 1-3a.3b-4.5.6',
+        'LZR': 'Sal 130, 1-2.3-4.5-6.7-8',            # 5th Sunday of Lent, Year A
+        # Easter
+        '2P':  'Sal 118, 2-4.13-15.22-24',
+        '3P':  'Sal 16, 1-2a+5.7-8.9-10.11',
+        '4P':  'Sal 23, 1-3a.3b-4.5.6',
+        '5P':  'Sal 33, 1-2.4-5.18-19',
+        '6P':  'Sal 66, 1-3.4-5.6-7.16+20',
+        '7P':  'Sal 27, 1.4.7-8',
+        # Ordinary Time
+        '2TO':  'Sal 40, 2+4.7-8a.8b-9.10',
+        '3TO':  'Sal 27, 1.4.13-14',
+        '4TO':  'Sal 146, 6c-7.8-9a.9b-10',
+        '5TO':  'Sal 112, 4-5.6-7.8-9',
+        '6TO':  'Sal 119, 1-2.4-5.17-18.33-34',
+        '7TO':  'Sal 103, 1-2.3-4.8+10.12-13',
+        '8TO':  'Sal 62, 2-3.6-7.8-9',
+        '9TO':  'Sal 31, 2-3a.3b-4.17+25',
+        '10TO': 'Sal 50, 1+8.12-13.14-15',
+        '11TO': 'Sal 100, 1-2.3.5',
+        '12TO': 'Sal 69, 8-10.14+17.33-35',
+        '13TO': 'Sal 89, 2-3.16-17.18-19',
+        '14TO': 'Sal 145, 1-2.8-9.10-11.13-14',
+        '15TO': 'Sal 65, 10.11.12-13.14',
+        '16TO': 'Sal 86, 5-6.9-10.15-16',
+        '17TO': 'Sal 119, 57+72.76-77.127-128.129-130',
+        '18TO': 'Sal 145, 8-9.15-16.17-18',
+        '19TO': 'Sal 85, 9ab+10.11-12.13-14',
+        '20TO': 'Sal 67, 2-3.5.6+8',
+        '21TO': 'Sal 138, 1-2a.2b-3.6+8',
+        '22TO': 'Sal 63, 2.3-4.5-6.8-9',
+        '23TO': 'Sal 95, 1-2.6-7b.7c-9',
+        '24TO': 'Sal 103, 1-2.3-4.9-10.11-12',
+        '25TO': 'Sal 145, 2-3.8-9.17-18',
+        '26TO': 'Sal 25, 4-5.6-7.8-9',
+        '27TO': 'Sal 80, 9+12.13-14.15-16.19-20',
+        '28TO': 'Sal 23, 1-3a.3b-4.5.6',
+        '29TO': 'Sal 96, 1+3.4-5.7-8.9-10',
+        '30TO': 'Sal 18, 2-3a.3b-4.47+51',
+        '31TO': 'Sal 131, 1.2.3',
+        '32TO': 'Sal 63, 2.3-4.5-6.7-8',
+        '33TO': 'Sal 128, 1-2.3.4-5',
+        # Feasts with year-specific psalms
+        'BD':  'Sal 29, 1-2.3-4.3b+9b-10',
+        'CD':  'Sal 147, 12-13.14-15.19-20',
+        'CR':  'Sal 23, 1-2a.2b-3.5.6',
+        'SCJ': 'Sal 103, 1-2.3-4.6-8.10',
+        'SF':  'Sal 128, 1-2.3.4-5',
+        'ST':  'Dn 3, 52.53.54.55',
+    },
+    'B': {
+        **_COMMON_PSALMS,
+        # Advent
+        '1AD': 'Sal 80, 2-3.15-16.18-19',
+        '2AD': 'Sal 85, 9ab+10.11-12.13-14',
+        '3AD': 'Lc 1, 46-48.49-50.53-54',
+        '4AD': 'Sal 89, 2-3.4-5.27+29',
+        # Lent
+        '1Q':  'Sal 25, 4-5.6-7.8-9',
+        '2Q':  'Sal 116, 10+15.16-17.18-19',
+        '3Q':  'Sal 19, 8.9.10.11',
+        '4Q':  'Sal 137, 1-2.3.4-5.6',
+        '5Q':  'Sal 51, 3-4.12-13.14-15',
+        # Easter
+        '2P':  'Sal 118, 2-4.13-15.22-24',
+        '3P':  'Sal 4, 2.4.7-8.9',
+        '4P':  'Sal 118, 1+8-9.21-23.26+21+29',
+        '5P':  'Sal 22, 26-27.28+30.31-32',
+        '6P':  'Sal 98, 1.2-3a.3b-4',
+        '7P':  'Sal 103, 1-2.11-12.19-20',
+        # Ordinary Time
+        '2TO':  'Sal 40, 2+4.7-8a.8b-9.10',
+        '3TO':  'Sal 25, 4-5.6-7.8-9',
+        '4TO':  'Sal 95, 1-2.6-7b.7c-9',
+        '5TO':  'Sal 147, 1-2.3-4.5-6',
+        '6TO':  'Sal 32, 1-2.5.11',
+        '7TO':  'Sal 41, 2-3.4-5.13-14',
+        '8TO':  'Sal 103, 1-2.3-4.8+10.12-13',
+        '9TO':  'Sal 81, 3-4.5-6.7-8.10-11',
+        '10TO': 'Sal 130, 1-2.3-4.5-6.7-8',
+        '11TO': 'Sal 92, 2-3.13-14.15-16',
+        '12TO': 'Sal 107, 23-24.25-26.28-29.30-31',
+        '13TO': 'Sal 30, 2+4.5-6.11-12a+13b',
+        '14TO': 'Sal 123, 1-2a.2bc.3-4',
+        '15TO': 'Sal 85, 9ab+10.11-12.13-14',
+        '16TO': 'Sal 23, 1-3a.3b-4.5.6',
+        '17TO': 'Sal 145, 10-11.15-16.17-18',
+        '18TO': 'Sal 78, 3-4.23-24.25+54',
+        '19TO': 'Sal 34, 2-3.4-5.6-7.8-9',
+        '20TO': 'Sal 34, 2-3.4-5.6-7',
+        '21TO': 'Sal 34, 2-3.16-17.18-19.20-21',
+        '22TO': 'Sal 15, 2-3a.3b-4a.4b-5',
+        '23TO': 'Sal 146, 6c-7.8-9a.9b-10',
+        '24TO': 'Sal 116, 1-2.3-4.5-6.8-9',
+        '25TO': 'Sal 54, 3-4.5.6-8',
+        '26TO': 'Sal 19, 8.10.12-13.14',
+        '27TO': 'Sal 128, 1-2.3.4-5.6',
+        '28TO': 'Sal 90, 12-13.14-15.16-17',
+        '29TO': 'Sal 33, 4-5.18-19.20+22',
+        '30TO': 'Sal 126, 1-2a.2b-3.4-5.6',
+        '31TO': 'Sal 18, 2-3a.3b-4.47+51',
+        '32TO': 'Sal 146, 6c-7.8-9a.9b-10',
+        '33TO': 'Sal 16, 5+8.9-10.11',
+        # Feasts with year-specific psalms
+        'BD':  'Is 12, 2-3.4bcd.5-6',                  # optional Year B set (matches 1Gv 5, 1-9)
+        'CD':  'Sal 116, 12-13.15-16.17-18',
+        'CR':  'Sal 93, 1a.1b-2.5',
+        'SCJ': 'Is 12, 2-3.4bcd.5-6',
+        'SF':  'Sal 105, 1-2.3-4.5-6.8-9',             # optional Year B set (matches Eb 11, 8.11-12.17-19)
+        'ST':  'Sal 33, 4-5.6+9.18-19.20+22',
+    },
+    'C': {
+        **_COMMON_PSALMS,
+        # Advent
+        '1AD': 'Sal 25, 4-5.8-9.10+14',
+        '2AD': 'Sal 126, 1-2a.2b-3.4-5.6',
+        '3AD': 'Is 12, 2-3.4bcd.5-6',
+        '4AD': 'Sal 80, 2-3.15-16.18-19',
+        # Lent
+        '1Q':  'Sal 91, 1-2.10-11.12-13.14-15',
+        '2Q':  'Sal 27, 1.7-8a.8b-9.13-14',
+        '3Q':  'Sal 103, 1-2.3-4.6-7.8+11',
+        '4Q':  'Sal 34, 2-3.4-5.6-7',
+        '5Q':  'Sal 126, 1-2a.2b-3.4-5.6',
+        # Easter
+        '2P':  'Sal 118, 2-4.13-15.22-24',
+        '3P':  'Sal 30, 2+4.5-6.11-12a+13b',
+        '4P':  'Sal 100, 1-2.3.5',
+        '5P':  'Sal 145, 8-9.10-11.12-13',
+        '6P':  'Sal 67, 2-3.5.6+8',
+        '7P':  'Sal 97, 1-2.6-7.9',
+        # Ordinary Time
+        '2TO':  'Sal 96, 1-2a.2b-3.7-8.9-10',
+        '3TO':  'Sal 19, 8.9.10.15',
+        '4TO':  'Sal 71, 1-2.3-4.5-6.15+17',
+        '5TO':  'Sal 138, 1-2a.2b-3.4-5.7-8',
+        '6TO':  'Sal 1, 1-2.3.4+6',
+        '7TO':  'Sal 103, 1-2.3-4.8+10.12-13',
+        '8TO':  'Sal 92, 2-3.13-14.15-16',
+        '9TO':  'Sal 117, 1-2',
+        '10TO': 'Sal 30, 2+4.5-6.11-12a+13b',
+        '11TO': 'Sal 32, 1-2.5.7.11',
+        '12TO': 'Sal 63, 2.3-4.5-6.8-9',
+        '13TO': 'Sal 16, 1-2a+5.7-8.9-10.11',
+        '14TO': 'Sal 66, 1-3.4-5.6-7.16+20',
+        '15TO': 'Sal 69, 14+17.30-31.33-34.36a+37',    # or, alternatively: Sal 19, 8.9.10.11
+        '16TO': 'Sal 15, 2-3a.3b-4.5',
+        '17TO': 'Sal 138, 1-2a.2b-3.6-7a.7b-8',
+        '18TO': 'Sal 90, 3-4.5-6.12-13.14+17',
+        '19TO': 'Sal 33, 1+12.18-19.20-22',
+        '20TO': 'Sal 40, 2.3.4.18',
+        '21TO': 'Sal 117, 1.2',
+        '22TO': 'Sal 68, 4-5.6-7.10-11',
+        '23TO': 'Sal 90, 3-4.5-6.12-13.14+17',
+        '24TO': 'Sal 51, 3-4.12-13.17+19',
+        '25TO': 'Sal 113, 1-2.4-6.7-8',
+        '26TO': 'Sal 146, 6c-7.8-9a.9b-10',
+        '27TO': 'Sal 95, 1-2.6-7b.7c-9',
+        '28TO': 'Sal 98, 1.2-3a.3b-4',
+        '29TO': 'Sal 121, 1-2.3-4.5-6.7-8',
+        '30TO': 'Sal 34, 2-3.17-18.19+23',
+        '31TO': 'Sal 145, 1-2.8-9.10-11.13b-14',
+        '32TO': 'Sal 17, 1.5-6.8+15',
+        '33TO': 'Sal 98, 5-6.7-8.9',
+        # Feasts with year-specific psalms
+        'BD':  'Sal 104, 1b-2.3-4.24-25.27-28.29b-30',  # optional Year C set (matches Tt 2, 11-14; 3, 4-7)
+        'CD':  'Sal 110, 1.2.3.4',
+        'CR':  'Sal 122, 1-2.3-4a.4b-5',
+        'SCJ': 'Sal 23, 1-3a.3b-4.5.6',
+        'SF':  'Sal 84, 2-3.5-6.9-10',                  # optional Year C set (matches 1Gv 3, 1-2.21-24)
+        'ST':  'Sal 8, 4-5.6-7.8-9',
+    },
+}
+
+
+if __name__ == '__main__':
+    # Sanity checks: same key set for every year (A has LZR where B/C have 5Q)
+    a, b, c = (set(RESPONSORIAL_PSALMS[y]) for y in 'ABC')
+    assert b == c, b ^ c
+    assert a ^ b == {'LZR', '5Q'}, a ^ b
+    assert all(len(v) == 75 for v in RESPONSORIAL_PSALMS.values())
+    print('OK:', {y: len(v) for y, v in RESPONSORIAL_PSALMS.items()})
+
 FEAST_NAMES = {
     'XMAS': 'Natale del Signore',
     'MSMD': 'Maria Santissima Madre di Dio',
     'E': 'Epifania del Signore',
-    'CAND': 'Prensentazione del Signore al Tempio',
+    'CAND': 'Presentazione del Signore al Tempio',
     'ANN': 'Annunciazione del Signore',
     'STJ': 'San Giuseppe',
     'TSF': 'Trasfigurazione del Signore',
@@ -513,7 +745,7 @@ def advent_start(year: int) -> date:
     return xmas - timedelta(3*7 + xmas.isoweekday())
 
 def liturgical_year(d: date) -> str:
-    return "CAB"[d.year % 3 + (1 if d >= advent_start(d.year) else 0)]
+    return "CAB"[(d.year + (1 if d >= advent_start(d.year) else 0)) % 3]
 
 def is_advent(d: date) -> bool:
     return advent_start(d.year) <= d < christmas(d.year)
@@ -574,6 +806,13 @@ class LiturgicalCalendar:
         self.feast_dates: list[tuple[date, bool, str]] = self.populate_feast_dates()
         self.sundays_and_feasts: list[tuple[date, str]] = self.populate_sundays_and_feast_dates()
         self.sundays_and_feasts_names: dict[date, str] = self.populate_sundays_and_feasts_names()
+        self.sundays_and_feasts_dict: dict[date, str] = dict(self.sundays_and_feasts)
+        
+        snf_count = len(self.sundays_and_feasts_dict)
+        self.GOSPELS_PERICOPES_TABLE = make_table(gospels_pericopes, (date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count, f"daily gospel pericopes [{year}]", force_break=different_books)
+        nt_pericopes_this_year = nt_pericopes_II if year % 2 == 0 else nt_pericopes_I
+        self.NT_PERICOPES_TABLE = make_table(nt_pericopes_this_year, (date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count, f"daily nt pericopes [{year}]", force_break=different_books)
+        self.PSALMS_PERICOPES_TABLE = make_table(psalms_pericopes*4, ((date(year+1, 1, 1)-date(year, 1, 1)).days-snf_count)*3, f"daily psalm pericopes [{year}]", force_break=different_psalms, should_rebalance=True)
     
     def populate_feast_dates(self):
         XMAS = christmas(self.year)
@@ -933,7 +1172,62 @@ class LiturgicalCalendars:
     
     def get_day_color(self, d: date) -> str:
         return self[d.year].get_liturgical_color(d)
+    
+    def day_code(self, d: date) -> str | None:
+        return self[d.year].sundays_and_feasts_dict.get(d)
+
+    def count_snf_days(self, start: date, end: date) -> int:
+        """Number of Sundays/feasts in [start, end), across year boundaries."""
+        if end <= start:
+            return 0
+        return sum(1
+                   for y in range(start.year, end.year + 1)
+                   for day in self[y].sundays_and_feasts_dict
+                   if start <= day < end)
+
+    def get_gospel_of_day(self, d: date, is_morning: bool = False) -> list[str]:
+        # Sunday matins: cycle of resurrection gospels counted from the last Pentecost
+        if (d.isoweekday() == 7 and is_morning
+                and not is_holy_week(d) and not is_eastertide(d)):
+            last_pentecost = pentecost(d.year)
+            if last_pentecost > d:
+                last_pentecost = pentecost(d.year - 1)
+            return [matins_gospels[((d - last_pentecost).days // 7) % len(matins_gospels)]]
+
+        # Sunday or feast: proper Gospel
+        code = self.day_code(d)
+        if code is not None:
+            return [SUNDAYS_AND_FEAST_GOSPELS[liturgical_year(d)][code]]
+
+        year_start = date(d.year, 1, 1)
+        idx = (d - year_start).days - self.count_snf_days(year_start, d)
+        return _as_list(self[d.year].GOSPELS_PERICOPES_TABLE[idx])
+
+    def get_apostle_of_day(self, d: date) -> list[str]:
+        code = self.day_code(d)
+        if code is not None:
+            return [SUNDAYS_AND_FEAST_NT_READINGS[liturgical_year(d)][code]]
+
+        year_start = date(d.year, 1, 1)
+        idx = (d - year_start).days - self.count_snf_days(year_start, d)
+        return _as_list(self[d.year].NT_PERICOPES_TABLE[idx])
+
+    def get_psalms_of_day(self, d: date, day_moment: int) -> list[str]:
+        # Sunday or feast: the responsorial psalm of the Lectionary
+        code = self.day_code(d)
+        if code is not None:
+            return [RESPONSORIAL_PSALMS[liturgical_year(d)][code]]
+
+        year_start = date(d.year, 1, 1)
+        idx = (d - year_start).days - self.count_snf_days(year_start, d)
+        return _as_list(self[d.year].PSALMS_PERICOPES_TABLE[idx*3 + day_moment])
+
+
+def _as_list(x) -> list[str]:
+    return list(x) if isinstance(x, (list, tuple)) else [x]
 
 
 def is_marian_feast(lc: LiturgicalCalendar, d: date) -> bool:
     return dict(lc.sundays_and_feasts)[d] in ['ANN', 'AM', 'MSMD', 'IC', 'NVM']
+
+CALENDARS = LiturgicalCalendars()

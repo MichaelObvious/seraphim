@@ -1,10 +1,9 @@
 from sys import argv
 from datetime import date, timedelta
 from merger import merge_bible_citations
-from liturgical_calendar import LiturgicalCalendars
+from liturgical_calendar import CALENDARS as cals
+from books import get_book_text
 from pathlib import Path
-
-cals = LiturgicalCalendars()
 
 YEAR = date.today().year
 if len(argv) > 1:
@@ -16,8 +15,7 @@ if len(argv) > 1:
 START_DATE = date(YEAR, 1, 1)
 END_DATE = date(YEAR+1, 1, 1)
 
-
-def day_title(d: date, sd: date) -> str:
+def day_title(d: date) -> str:
     day_name = cals.get_day_name(d)
     color = cals.get_day_color(d)
     return f"""
@@ -25,39 +23,83 @@ def day_title(d: date, sd: date) -> str:
 """
 
 
-def morning(d: date, sd: date) -> str:
-    # gospel = merge_bible_citations(get_gospel_of_day(d, sd, True))
+def morning(d: date) -> str:
+    gospel = merge_bible_citations(cals.get_gospel_of_day(d, True))
+    gospel_text = get_book_text(gospel)
+    psalms = merge_bible_citations(cals.get_psalms_of_day(d, 0))
+    psalms_text = get_book_text(psalms)
+    color = cals.get_day_color(d)
     return f"""
-<p>Padre nostro</p>
-<p>Ave, o Maria</p>
-<p>Credo</p>
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p>[GOSPEL]</p>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
+<p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
+<p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
+<p>Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p><br/>
+
+
+<h3>SALMODIA [{psalms}]</h3>
+<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+
+<h2>EVANGELO [{gospel}]</h2>
+<p>{gospel_text}</p><br/>
+
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
 
-def midday(d: date, sd: date) -> str:
+def midday(d: date) -> str:
+    apostle = merge_bible_citations(cals.get_apostle_of_day(d))
+    apostle_text = get_book_text(apostle)
+    psalms = merge_bible_citations(cals.get_psalms_of_day(d, 1))
+    psalms_text = get_book_text(psalms)
+    color = cals.get_day_color(d)
     return f"""
-<p>Nel nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
-<p>Padre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.</p>
-<p>Ave, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.</p>
-<p>Credo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.<br/>
-Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.<br/>
-Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.<br/>
-Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p>
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p>[APOSTLE]</p>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
+<p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
+<p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
+<p>Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p><br/>
 
-<p>Nel nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
+
+<h3>SALMODIA [{psalms}]</h3>
+<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+
+<h2>LETTURA [{apostle}]</h2>
+<p>{apostle_text}</p><br/>
+
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
-def evening(d: date, sd: date) -> str:
+def evening(d: date) -> str:
+    gospel = merge_bible_citations(cals.get_gospel_of_day(d, False))
+    gospel_text = get_book_text(gospel)
+    psalms = merge_bible_citations(cals.get_psalms_of_day(d, 2))
+    psalms_text = get_book_text(psalms)
+    color = cals.get_day_color(d)
     return f"""
-<p>Padre nostro</p>
-<p>Ave, o Maria</p>
-<p>Credo</p>
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p>[GOSPEL]</p>
+<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen. <em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen. <em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
+<p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
+<p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
+<p>Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p><br/>
+
+
+<h3>SALMODIA [{psalms}]</h3>
+<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+
+<h2>EVANGELO [{gospel}]</h2>
+<p>{gospel_text}</p><br/>
+
+<p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
 def holy_hour(d: date, sd: date) -> str:
@@ -73,10 +115,10 @@ def dump_to(path: str, content: str):
 
 curr_date = START_DATE
 while curr_date < END_DATE:
-    dump_to(f"./pages/titles/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-title.html", day_title(curr_date, START_DATE))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-morning.html", morning(curr_date, START_DATE))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date, START_DATE))
-    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date, START_DATE))
+    dump_to(f"./pages/titles/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-title.html", day_title(curr_date))
+    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-morning.html", morning(curr_date))
+    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date))
+    dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date))
     if cals.is_feast(curr_date):
         dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date, START_DATE))
 

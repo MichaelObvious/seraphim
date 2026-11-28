@@ -21,6 +21,9 @@ function setActive(elements, activeEl) {
 var cachedFetches = new Map();
 
 async function cachedFetch(path) {
+    console.log(`loading ${path}`);
+    const res = await fetch(path);
+    return {ok: res.ok, html: await res.text()};
     if (!cachedFetches.has(path) || !cachedFetches.get(path).ok) {
         const res = await fetch(path);
         cachedFetches.set(path, {ok: res.ok, html: await res.text()});
@@ -102,12 +105,7 @@ tabs.forEach(tab => {
             subnav.style.display = "none";
             daytitle.innerHTML = `<h1><i>Seraphim</i></h1>`;
 
-            content.innerHTML = `
-        <h2>About</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
-      `;
+            content.innerHTML = loadContent("pages/about.html");
 
         } else if (selected === "settimana") {
             subnav.style.display = "none";
