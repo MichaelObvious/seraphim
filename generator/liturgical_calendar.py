@@ -38,7 +38,7 @@ SAINTS = {
     ( 9,  5): ["Santa Teresa di Calcutta"],
     ( 9, 23): ["San Pio da Pietralcina"],
     ( 9, 24): ["Silvano dell'Athos"],
-    ( 9, 25): ["San Nicolao della Flüe", "San Sergio di Radonez"],
+    ( 9, 25): ["San Nicolao della Flüe", "San Sergio di Radonež"],
     ( 9, 29): ["Santi Michele, Gabriele e Raffaele, arcangeli"],
     (10,  4): ["San Francesco"],
     (10,  6): ["San Bruno"],
