@@ -18,6 +18,39 @@ def easter(year: int) -> date:
 
 EASTER_DATES = {y: easter(y) for y in range(2000, 2101)}
 
+
+SAINTS = {
+    ( 1,  2): ["Serafino di Sarov"],
+    ( 1, 12): ["Santa Tatiana"],
+    ( 1, 17): ["Sant'Antonio Abate"],
+    ( 1, 24): ["Xenia di San Pietroburgo"],
+    ( 1, 30): ["Santi Basilio Magno, Gregorio il Teologo e Giovanni Crisostomo"],
+    ( 3,  9): ["San Domenico Savio"],
+    ( 4,  1): ["Santa Maria Egiziaca"],
+    ( 4, 20): ["Tonino Bello"],
+    ( 4, 23): ["San Giorgio"],
+    ( 7,  1): ["Sant'Aronne, profeta"],
+    ( 7,  2): ["San Tommaso, apostolo"],
+    ( 7, 12): ["Paisio dell'Athos"],
+    ( 7, 11): ["San Benedetto"],
+    ( 8, 10): ["San Lorenzo"],
+    ( 8, 20): ["San Samuele, profeta"],
+    ( 9,  5): ["Santa Teresa di Calcutta"],
+    ( 9, 23): ["San Pio da Pietralcina"],
+    ( 9, 24): ["Silvano dell'Athos"],
+    ( 9, 25): ["San Nicolao della Flüe", "San Sergio di Radonez"],
+    ( 9, 29): ["Santi Michele, Gabriele e Raffaele, arcangeli"],
+    (10,  4): ["San Francesco"],
+    (10,  6): ["San Bruno"],
+    (10, 12): ["San Carlo Acutis"],
+    (11,  9): ["Nettario di Egina"],
+    (11, 15): ["Sant'Alberto Magno"],
+    (12,  1): ["San Charles de Focauld"],
+    (12,  6): ["San Nicola di Mira"],
+    (12,  2): ["Porfirio di Causocalibia"],
+    (12, 31): ["Santa Ilaria"],
+}
+
 SUNDAYS_AND_FEAST_NT_READINGS = {'A': {'10TO': 'Rm 4, 18-25',
        '11TO': 'Rm 5, 6-11',
        '12TO': 'Rm 5, 12-15',
@@ -1174,9 +1207,14 @@ class LiturgicalCalendars:
     def is_feast(self, d: date) -> bool:
         return (d in dict(self[d.year].sundays_and_feasts).keys())
     
+    def is_saint(self, d: date) -> bool:
+        return (d.month, d.day) in SAINTS
+    
     def get_day_name(self, d: date) -> str:
         return self[d.year].get_day_name(d)
     
+    def get_day_saint(self, d: date) -> str:
+        return '; '.join(SAINTS[(d.month, d.day)])
     
     def get_day_color(self, d: date) -> str:
         return self[d.year].get_liturgical_color(d)

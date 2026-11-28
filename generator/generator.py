@@ -9,9 +9,12 @@ from pathlib import Path
 def day_title(d: date) -> str:
     day_name = cals.get_day_name(d)
     color = cals.get_day_color(d)
-    return f"""
+    content =  f"""
 <h1 style="color: {color}">{day_name}</h1>
 """
+    if cals.is_saint(d):
+        content += f"""<em>{cals.get_day_saint(d)}</em>"""
+    return content
 
 
 def morning(d: date) -> str:
