@@ -4,7 +4,7 @@ from merger import merge_bible_citations
 from liturgical_calendar import CALENDARS as cals
 from books import get_book_text
 from pathlib import Path
-
+from prayers import weekly_intercessions_2
 
 def day_title(d: date) -> str:
     day_name = cals.get_day_name(d)
@@ -40,6 +40,14 @@ def morning(d: date) -> str:
 <h2>EVANGELO [{gospel}]</h2>
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
 
+<br/>
+<p>
+Singore Gesù Cristo, Fonte d'acqua viva.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
+Singore Gesù Cristo, Via, Verità e Vita.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
+Singore Gesù Cristo, Figlio del Dio vivente.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
+</p>
+<br/>
+
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
@@ -49,7 +57,9 @@ def midday(d: date) -> str:
     apostle_text = get_book_text(apostle)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 1))
     psalms_text = get_book_text(psalms)
+    intercessions = '<br/>'.join(map(lambda x: f"{x}: <em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][0]))
     color = cals.get_day_color(d)
+    
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
@@ -65,6 +75,10 @@ def midday(d: date) -> str:
 <h2>LETTURA [{apostle}]</h2>
 <p>{apostle_text.replace('\n', '</p><p>')}</p><br/>
 
+<br/>
+<p>{intercessions}</p>
+<br/>
+
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
@@ -74,6 +88,7 @@ def evening(d: date) -> str:
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 2))
     psalms_text = get_book_text(psalms)
     color = cals.get_day_color(d)
+    intercessions = '<br/>'.join(map(lambda x: f"{x}: <em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][1]))
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
@@ -90,6 +105,10 @@ def evening(d: date) -> str:
 
 <h2>EVANGELO [{gospel}]</h2>
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
+
+<br/>
+<p>{intercessions}</p>
+<br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """

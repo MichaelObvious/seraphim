@@ -1,0 +1,67 @@
+
+intercessions = [
+    "Per il mondo intero",
+    "Per la mia famiglia e per i miei amici",
+    "Per mia moglie o per mio marito",
+    "Per i miei antenati e discendenti",
+    "Per i miei nemici",
+    "Per le persone che ho incontrato oggi",
+    "Per chiunque abbia mai incontrato",
+    "Per la Chiesa",
+    "Per il Papa, per il mio Vescovo e per il mio parroco",
+    "Per il mio padre spirituale",
+    "Per il clero",
+    "Per i religiosi e i loro superiori",
+    "Per i laici",
+    "Per i missionari",
+    "Per le famiglie",
+    "Per le autorità",
+    "Per i governanti del mio paese",
+    "Per i parlamentari e per i ministri",
+    "Per gli insegnanti, per i medici, per i servizi di pronto intervento",
+    "Per tutti coloro la cui fede è ardente",
+    "Per coloro che dubitano o che si sono allontanati",
+    "Per gli scismatici, per gli eretici, e per i non credenti",
+    "Per i malati",
+    "Per coloro che soffrono di malattie della mente",
+    "Per coloro che soffrono",
+    "Per coloro che soffrono di dipendenza",
+    "Per le vittime di un abuso",
+    "Per coloro che sono scomparsi o dispersi",
+    "Per coloro che sono posseduti",
+    "Per coloro che sono in pericolo",
+    "Per i bambini e per gli indifesi",
+    "Per i rifugiati e per le vittime della guerra",
+    "Per i prigionieri",
+    "Per le vittime di disastri, catastrofi e calamità",
+    "Per le vedove e gli orfani",
+    "Per i poveri",
+    "Per i disoccupati",
+    "Per coloro che si sentono soli",
+    "Per coloro che sono nella disperazione",
+    "Per coloro che sono in viaggio",
+    "Per coloro che si sono affidati alle nostre preghiere",
+    "Per coloro che sono malvagi",
+    "Per i defunti",
+    "Per i suicidi",
+    "Per coloro cui è stata negata una sepoltura cristiana",
+    "Per coloro che sono morti senza essere cristiani",
+    "Per le vittime dell'aborto",
+    "Per coloro che non hanno nessuno che preghi per loro",
+    "Per coloro che ho fatto peccare",
+    "Per me stesso"
+]
+
+# print(len(intercessions))
+weekly_intercessions = [
+    intercessions[0:7],
+    intercessions[7:14],
+    intercessions[14:21],
+    intercessions[21:28],
+    intercessions[28:35],
+    intercessions[35:43],
+    intercessions[43:51]
+]
+weekly_intercessions_2 = list(map(lambda x: (x[0:len(x)//2], x[len(x)//2:]), weekly_intercessions))
+assert len(list(y for x  in weekly_intercessions for y in x)) == len(intercessions)
+assert len(list(z for x  in weekly_intercessions_2 for y in x for z in y)) == len(intercessions)
