@@ -150,3 +150,19 @@ p + p {
     padding: 8px 12px;
   }
 }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2.5em;
+  margin-bottom: 1em;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #999;
+  flex: 1;
+}

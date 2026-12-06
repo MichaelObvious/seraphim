@@ -54,20 +54,25 @@ async function loadTitle() {
 }
 
 // --- Time logic ---
-function getTimeOfDay() {
+const EVENING_OVERFLOW_HOURS = 3;
+function getDateTimeOfDay() {
     const hour = new Date().getHours();
-    if (hour < 11) return "morning";
-    if (hour < 17) return "midday";
-    return "evening";
+    const date = new Date(Date.now() - EVENING_OVERFLOW_HOURS * 60 * 60 * 1000);
+    if (hour < EVENING_OVERFLOW_HOURS) return [date, "evening"];
+    if (hour < 11) return [date, "morning"];
+    if (hour < 17) return [date, "midday"];
+    return [date, "evening"];
 }
 
 var found_holy_hour_day = new Date();
+found_holy_hour_day.setDate(found_holy_hour_day.getDate() + 1);
 async function loadHolyHour() {
     content.innerHTML = "";
     let today;
     today = found_holy_hour_day;
-    if (new Date() > found_holy_hour_day) {
+    if (new Date() >= found_holy_hour_day) {
         today = new Date();
+        today.setDate(today.getDate() + 1);
     }
     let i = 0;
     while (i < 10) {
@@ -98,7 +103,7 @@ tabs.forEach(tab => {
             subnav.style.display = "flex"
             daytitle.innerHTML = daytitleHTML;
 
-            const time = getTimeOfDay();
+            const [_date, time] = getDateTimeOfDay();
             document.querySelector(`[data-sub="${time}"]`).click();
 
         } else if (selected === "about") {
@@ -109,7 +114,7 @@ tabs.forEach(tab => {
 
         } else if (selected === "settimana") {
             subnav.style.display = "none";
-            daytitle.innerHTML = daytitleHTML;
+            daytitle.innerHTML = "";
 
             loadHolyHour();
         }
@@ -121,20 +126,20 @@ subtabs.forEach(sub => {
     sub.addEventListener("click", () => {
         setActive(subtabs, sub);
         const selected = sub.dataset.sub;
-        const today = new Date();
+        const [today, _time] = getDateTimeOfDay();
         loadContent(`pages/daytime/${today.getFullYear()}/${(today.getMonth()+1).toString().padStart(2, "0")}_${today.getDate().toString().padStart(2, "0")}-${selected}.html`);
     });
 });
 
 // --- Initial Load ---
 window.addEventListener("load", () => {
-    const currentTime = getTimeOfDay();
+    const [_date, currentTime] = getDateTimeOfDay();
     loadTitle();
     document.querySelector(`[data-sub="${currentTime}"]`).click();
 
     const today = new Date();
     
-    for (let i = 0; i < 7; i++) {
+    for (let i = -1; i < 7; i++) {
         const date = new Date(today);
         date.setDate(today.getDate() + i);
 
@@ -143,6 +148,7 @@ window.addEventListener("load", () => {
                 cachedFetch(`pages/daytime/${date.getFullYear()}/${(date.getMonth()+1).toString().padStart(2, "0")}_${date.getDate().toString().padStart(2, "0")}-${day_part}.html`)
         );
         cachedFetch("pages/about.html")
+        cachedFetch(`pages/titles/${date.getFullYear()}/${(date.getMonth()+1).toString().padStart(2, "0")}_${date.getDate().toString().padStart(2, "0")}-title.html`)
     }
 });
 

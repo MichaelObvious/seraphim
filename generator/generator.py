@@ -1,10 +1,13 @@
 from sys import argv
 from datetime import date, timedelta
 from merger import merge_bible_citations
-from liturgical_calendar import CALENDARS as cals
-from books import get_book_text
+from liturgical_calendar import CALENDARS as cals, liturgical_year, SUNDAYS_AND_FEAST_GOSPELS
+from books import get_book_text, matins_gospels
 from pathlib import Path
 from prayers import weekly_intercessions_2
+from collette import COLLETTE
+from os import listdir
+import subprocess
 
 def day_title(d: date) -> str:
     day_name = cals.get_day_name(d)
@@ -113,10 +116,94 @@ def evening(d: date) -> str:
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
 """
 
-def holy_hour(d: date, sd: date) -> str:
-    return "<p>Holy Hour</p>"
+def _rubric(text: str, color: str) -> str:
+    return f'<p style="color: {color}; font-style: italic; font-size: 1em; text-align: center;">{text}</p>'
 
-from pathlib import Path
+def holy_hour(d: date) -> str:
+    day_name = cals.get_day_name(d)
+    color = cals.get_day_color(d)
+    content =  f"""
+<h1 style="color: {color}; text-align: center;">Ora santa</h1>
+<h2 style="color: {color}; font-style: italic; font-weight: normal; text-align: center;">in preparazione a {day_name}</h2>
+"""
+
+    content += """
+<div class="divider"><span>Preghiere introduttive&nbsp;&nbsp;(5')</span></div>
+"""
+    # Christe Lux Mundi
+    content += _rubric("Accendendo una candela, si canta per tre volte il seguente lucernario.", color)
+    
+    content += '<img src="spartiti/Christe-lux-mundi.cropped.svg">'
+
+    # Atto penitenziale
+
+    
+    
+    # Salmo 133
+    content += _rubric("Poi si canta il <b>Salmo 134 [133]</b>. Ci si segna con la croce alle parole «Da Sion ti benedica il Signore».", color)
+    content += '<img src="spartiti/Salmo-133.cropped.svg"><br/>'
+
+    orazione = COLLETTE[liturgical_year(d)][cals.day_code(d)]    
+    orazione = orazione.replace('\n', ' ')
+    orazione = f'<span style="color: {color}">{orazione[0]}</span>' + orazione[1:]
+    content += f"<p>{orazione} Amen.</p>"
+    content += "<br/>"
+    
+    
+    content += """
+<div class="divider"><span>Scrittura&nbsp;&nbsp;(10')</span></div>
+"""
+    # Psalm
+    # Canticle
+
+    gospel = merge_bible_citations(cals.get_gospel_of_day(d, True))
+    if gospel in matins_gospels:
+        content += f"""
+<h2>EVANGELO DELLA RISURREZIONE DI NOSTRO SIGNORE GESÙ CRISTO [{gospel}]</h2>
+"""
+    else:
+        content += f"""
+<h2>EVANGELO [{gospel}]</h2>
+"""
+    gospel_text = get_book_text(gospel)
+    content += f"""
+    <p>{gospel_text.replace('\n', '</p><p>')}</p>
+"""
+    content += "<br/>"
+    
+    content += """
+    <div class="divider"><span>Preghiera silenziosa&nbsp;&nbsp;(20')</span></div>
+    """
+    
+    # Veni Sancte Spiritus (Taizé)
+    content += '<img src="spartiti/Veni-Sancte-Spiritus.cropped.svg">'
+    
+    content += "<br/>"*12
+    
+    content += """
+    <div class="divider"><span>Preghiera di intercessione&nbsp;&nbsp;(10')</span></div>
+    """
+    
+    content += "<br/>"*3
+    
+    content += '<em style="text-align: center;"></em>'
+    
+    content += "<br/>"*3
+    
+    # Padre nostro
+    content += '<img src="spartiti/Padre-nostro-I.cropped.svg">'
+    
+    content += """
+    <div class="divider"><span>Preghiera di ringraziamento&nbsp;&nbsp;(5')</span></div>
+    """
+    
+    
+    # Magnificat
+    # Grande Dossologia
+    content += '<img src="spartiti/Grande-dossologia.cropped.svg">'
+     
+    return content
+
 
 def dump_to(path: str, content: str):
     p = Path(path)
@@ -125,6 +212,12 @@ def dump_to(path: str, content: str):
         f.write(content)
 
 if __name__ == '__main__':
+    spartiti_path = Path(__file__).resolve().parent.parent / "spartiti"
+    for file in filter(lambda x: x.endswith(".ly"), listdir(spartiti_path)):
+        print(file)
+        subprocess.run(["lilypond", "--svg", "-dcrop", "-dno-print-pages", "-o", spartiti_path, spartiti_path / file])
+    
+    
     YEAR = date.today().year
     if len(argv) > 1:
         try:
@@ -142,6 +235,6 @@ if __name__ == '__main__':
         dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date))
         dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date))
         if cals.is_feast(curr_date):
-            dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date, START_DATE))
+            dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date))
 
         curr_date += timedelta(1)

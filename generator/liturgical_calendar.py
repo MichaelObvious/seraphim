@@ -759,6 +759,13 @@ FEAST_NAMES = {
     'SF': 'Santa Famiglia di Gesù, Maria e Giuseppe',
 }
 
+# For matins gospel
+LORDS_FEASTS = {
+    'XMAS', 'SF', 'E', 'BD', 'CAND', 'ANN', 'TSF', 'EC', 'CR',
+    'ST', 'CD', 'SCJ', 'LZR', 'PLM', 'GS', 'VS', 'PSQ', 'AD', 'PTK',
+    
+    'MC',
+}
 
 def roman(num):
     vals = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
@@ -1135,6 +1142,10 @@ class LiturgicalCalendar:
                 return code
         return ""
     
+    
+    def is_marian_feast(self, d: date) -> bool:
+        return self.get_feast_code(d) in ['ANN', 'AM', 'MSMD', 'IC', 'NVM']
+    
     def get_liturgical_color(self, d: date) -> str:
         # Fixed feast dates that determine color
         feast_colors = {
@@ -1152,17 +1163,22 @@ class LiturgicalCalendar:
             'AD': '#ffd200',   # Ascension
             'ST': '#ffd200',   # Trinity Sunday
             'CD': '#ffd200',   # Corpus Christi
-            'MSMD': '#ffd200', # Mary Mother of God
-            'AM': '#ffd200',   # Assumption
-            'IC': '#ffd200',   # Immaculate Conception
+            # 'MSMD': '#ffd200', # Mary Mother of God
+            # 'AM': '#ffd200',   # Assumption
+            # 'IC': '#ffd200',   # Immaculate Conception
             'TSF': '#ffd200',  # Transfiguration
             'CR': '#ffd200',   # Christ the King
-            'ANN': '#ffd200',  # Annunciation
+            # 'ANN': '#ffd200',  # Annunciation
             'STJ': '#ffd200',  # St. Joseph
         }
         
-        # Get Easter date for the year (you'll need to implement this or use your existing calculation)
-        easter_date = EASTER_DATES[d.year]  # You have this in your EASTER_DATES
+        # Check if it's a feast day with specific color
+        feast_code = self.get_feast_code(d)  # You'll need to implement this based on your feast_dates function
+        if feast_code in feast_colors:
+            return feast_colors[feast_code]
+        
+        if self.is_marian_feast(d):
+            return '#7fdbff'
         
         # Check liturgical seasons
         if is_advent(d):
@@ -1179,11 +1195,6 @@ class LiturgicalCalendar:
         
         if is_christmastide(d):
             return '#ffd200'
-        
-        # Check if it's a feast day with specific color
-        feast_code = self.get_feast_code(d)  # You'll need to implement this based on your feast_dates function
-        if feast_code in feast_colors:
-            return feast_colors[feast_code]
         
         if d.isoweekday() == 5:
             return '#800080'
@@ -1231,10 +1242,15 @@ class LiturgicalCalendars:
                    for day in self[y].sundays_and_feasts_dict
                    if start <= day < end)
 
-    def get_gospel_of_day(self, d: date, is_morning: bool = False) -> list[str]:
+    def get_gospel_of_day(self, d: date, can_be_matins_gospel: bool = False) -> list[str]:
+        # Feasts of the Lord: when one of these falls on a Sunday, it displaces
+        # the Sunday matins resurrectional gospel (as in the Orthodox typikon).
+        # Marian and saints' feasts (AM, NVM, IC, MSMD, SPP, NIB, OS, STJ) do NOT
+        # displace it.
         # Sunday matins: cycle of resurrection gospels counted from the last Pentecost
-        if (d.isoweekday() == 7 and is_morning
-                and not is_holy_week(d) and not is_eastertide(d)):
+        if (d.isoweekday() == 7 and can_be_matins_gospel
+                and not is_holy_week(d) and not is_eastertide(d)
+                and self.day_code(d) not in LORDS_FEASTS):
             last_pentecost = pentecost(d.year)
             if last_pentecost > d:
                 last_pentecost = pentecost(d.year - 1)
@@ -1271,9 +1287,5 @@ class LiturgicalCalendars:
 
 def _as_list(x) -> list[str]:
     return list(x) if isinstance(x, (list, tuple)) else [x]
-
-
-def is_marian_feast(lc: LiturgicalCalendar, d: date) -> bool:
-    return dict(lc.sundays_and_feasts)[d] in ['ANN', 'AM', 'MSMD', 'IC', 'NVM']
 
 CALENDARS = LiturgicalCalendars()
