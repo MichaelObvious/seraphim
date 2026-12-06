@@ -29,12 +29,9 @@ def morning(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
-<p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
-<p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
-<p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
-<p>Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p><br/>
+<p><span style="color: {color}">P</span>adre nostro&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo</p><br/>
 
 
 <h3>SALMODIA [{psalms}]</h3>
@@ -66,11 +63,10 @@ def midday(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
-<p><span style="color: {color}">I</span>o credo in Dio, Padre onnipotente, Creatore del cielo e della terra.</p>
-<p>E in Gesù Cristo, Suo unico Figlio, nostro Signore, il quale fu concepito di Spirito Santo nacque da Maria Vergine, patì sotto Ponzio Pilato, fu crocifisso, morì e fu sepolto; discese agli inferi; il terzo giorno risuscitò da morte; salì al cielo, siede alla destra di Dio Padre onnipotente: di là verrà a giudicare i vivi e i morti.</p>
-<p>Credo nello Spirito Santo, la santa Chiesa cattolica, la comunione dei santi, la remissione dei peccati, la risurrezione della carne, la vita eterna. Amen.</p><br/>
+
+<p><span style="color: {color}">P</span>adre nostro&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo</p><br/>
 
 <h3>SALMODIA [{psalms}]</h3>
 <p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
@@ -95,12 +91,10 @@ def evening(d: date) -> str:
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
 
-<p><span style="color: {color}">P</span>adre nostro che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
-<p><span style="color: {color}">A</span>ve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
-<p><span style="color: {color}">C</span>redo in un solo Dio, Padre onnipotente, Creatore del cielo e della terra, di tutte le cose visibili e invisibili.</p>
-<p>Credo in un solo Signore, Gesù Cristo, unigenito Figlio di Dio, nato dal Padre prima di tutti i secoli: Dio da Dio, Luce da Luce, Dio vero da Dio vero, generato, non creato, della stessa sostanza del Padre; per mezzo di lui tutte le cose sono state create. Per noi uomini e per la nostra salvezza discese dal cielo, e per opera dello Spirito Santo si è incarnato nel seno della Vergine Maria e si è fatto uomo. Fu crocifisso per noi sotto Ponzio Pilato, morì e fu sepolto. Il terzo giorno è risuscitato, secondo le Scritture, è salito al cielo, siede alla destra del Padre. E di nuovo verrà, nella gloria, per giudicare i vivi e i morti, e il suo regno non avrà fine.</p>
-<p>Credo nello Spirito Santo, che è Signore e dà la vita, e procede dal Padre e dal Figlio. Con il Padre e il Figlio è adorato e glorificato, e ha parlato per mezzo dei profeti.</p>
-<p>Credo la Chiesa, una santa cattolica e apostolica. Professo un solo Battesimo per il perdono dei peccati. Aspetto la risurrezione dei morti e la vita del mondo che verrà. Amen.</p><br/>
+
+<p><span style="color: {color}">P</span>adre nostro&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p> <br/>
+<p><span style="color: {color}">A</span>ve, o Maria&nbsp;&nbsp;&nbsp;&nbsp;<em>(×3)</em></p><br/>
+<p><span style="color: {color}">C</span>redo</p><br/>
 
 
 <h3>SALMODIA [{psalms}]</h3>
@@ -212,10 +206,10 @@ def dump_to(path: str, content: str):
         f.write(content)
 
 if __name__ == '__main__':
-    spartiti_path = Path(__file__).resolve().parent.parent / "spartiti"
-    for file in filter(lambda x: x.endswith(".ly"), listdir(spartiti_path)):
-        print(file)
-        subprocess.run(["lilypond", "--svg", "-dcrop", "-dno-print-pages", "-o", spartiti_path, spartiti_path / file])
+    # spartiti_path = Path(__file__).resolve().parent.parent / "spartiti"
+    # for file in filter(lambda x: x.endswith(".ly"), listdir(spartiti_path)):
+    #     print(file)
+    #     subprocess.run(["lilypond", "--svg", "-dcrop", "-dno-print-pages", "-o", spartiti_path, spartiti_path / file])
     
     
     YEAR = date.today().year
@@ -234,7 +228,7 @@ if __name__ == '__main__':
         dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-morning.html", morning(curr_date))
         dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-midday.html", midday(curr_date))
         dump_to(f"./pages/daytime/{curr_date.year}/{curr_date.month:02}_{curr_date.day:02}-evening.html", evening(curr_date))
-        if cals.is_feast(curr_date):
-            dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date))
+        # if cals.is_feast(curr_date):
+        #     dump_to(f"./pages/holy_hours/{curr_date.year}_{curr_date.month:02}_{curr_date.day:02}-holy_hour.html", holy_hour(curr_date))
 
         curr_date += timedelta(1)
