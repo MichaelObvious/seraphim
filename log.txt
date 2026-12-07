@@ -1,4 +1,0 @@
-pdftotext wrote Messale-Romano.txt
-WARNING - unusual characters left in the text: '∏' x1320 (U+220F), 'Ω' x1044 (U+03A9), '★' x615 (U+2605), '≈' x272 (U+2248), '†' x89 (U+2020), '́' x49 (U+0301), '√' x14 (U+221A), '̇' x8 (U+0307), '̨' x5 (U+0328), '≠' x1 (U+2260), '\uf0cf' x1 (U+F0CF)
-  If they are broken ligatures, map them with e.g. --fix 'ﬃ=ffi'.
-Read 50734 text lines.

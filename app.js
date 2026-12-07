@@ -43,7 +43,7 @@ async function loadContent(path) {
 
 async function loadTitle() {
     try {
-        const today = new Date();
+        const [today, _time] = getDateTimeOfDay();
         const path = `pages/titles/${today.getFullYear()}/${(today.getMonth()+1).toString().padStart(2, "0")}_${today.getDate().toString().padStart(2, "0")}-title.html`
         const {res, html} = await cachedFetch(path);
         daytitleHTML = html;

@@ -854,7 +854,54 @@ for psidx, psalm in enumerate(PARSED_PS["Sal"]):
     # else:
     #     psalms_pericopes.append(f"Sal {psidx + 1}, {len(psalm)}")
 psalms_pericopes = calculate_lengths(wip_psalms_pericopes)
-            
+
+SCHEME_B_PSALMS = {
+    # Invitatory, 2nd Nocturn, Lauds
+    'morning': [
+        3, 5, 8, 9, 10, 19, 24, 29, 30, 36, 45, 46, 47, 49, 50, 51, 57, 58, 60,
+        63, 64, 65, 67, 68, 72, 73, 74, 76, 77, 79, 80, 81, 82, 83, 89, 90, 92,
+        93, 94, 95, 96, 97, 98, 99, 100, 101, 105, 106, 108, 112, 117, 135, 137,
+        143, 146, 147, 148, 149, 150,
+    ],
+    # Terce, Sext, None
+    'day': [
+        11, 12, 13, 14, 22, 25, 35, 42, 43, 44, 52, 53, 54, 55, 118, 119,
+        120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 136,
+    ],
+    # Vespers, Compline, 1st Nocturn
+    'evening': [
+        1, 2, 4, 6, 7, 15, 16, 17, 18, 20, 21, 23, 26, 27, 28, 31, 32, 33, 34,
+        37, 38, 39, 40, 41, 48, 56, 59, 61, 62, 66, 69, 70, 71, 75, 78, 84, 85,
+        86, 87, 88, 91, 102, 103, 104, 107, 109, 110, 111, 113, 114, 115, 116,
+        132, 133, 134, 138, 139, 140, 141, 142, 144, 145,
+    ],
+}
+
+for k in SCHEME_B_PSALMS:
+    SCHEME_B_PSALMS[k] = list(set(sorted(SCHEME_B_PSALMS[k])))
+
+morning_psalms_pericopes = [
+    pericope
+    for psalm_number in SCHEME_B_PSALMS["morning"]
+    for pericope in psalms_pericopes
+    if pericope[0].startswith(f"Sal {psalm_number},")
+]
+
+day_psalms_pericopes = [
+    pericope
+    for psalm_number in SCHEME_B_PSALMS["day"]
+    for pericope in psalms_pericopes
+    if pericope[0].startswith(f"Sal {psalm_number},")
+]
+
+evening_psalms_pericopes = [
+    pericope
+    for psalm_number in SCHEME_B_PSALMS["evening"]
+    for pericope in psalms_pericopes
+    if pericope[0].startswith(f"Sal {psalm_number},")
+]
+
+assert len(morning_psalms_pericopes) + len(day_psalms_pericopes) + len(evening_psalms_pericopes) == len(psalms_pericopes), f"{len(morning_psalms_pericopes) + len(day_psalms_pericopes) + len(evening_psalms_pericopes)} != {len(psalms_pericopes)}"
 
 matthew_pericopes = calculate_lengths([
     "Mt 1, 1-17",

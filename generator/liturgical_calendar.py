@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from books import matins_gospels, gospels_pericopes, make_table, different_books, nt_pericopes_I, nt_pericopes_II, psalms_pericopes, different_psalms
+from books import matins_gospels, gospels_pericopes, make_table, different_books, nt_pericopes_I, nt_pericopes_II, psalms_pericopes, different_psalms, morning_psalms_pericopes, evening_psalms_pericopes, day_psalms_pericopes
 
 def easter(year: int) -> date:
     """Gregorian Easter (Meeus/Jones/Butcher)."""
@@ -46,8 +46,9 @@ SAINTS = {
     (11,  9): ["Nettario di Egina"],
     (11, 15): ["Sant'Alberto Magno"],
     (12,  1): ["San Charles de Focauld"],
-    (12,  6): ["San Nicola di Mira"],
     (12,  2): ["Porfirio di Causocalibia"],
+    (12,  6): ["San Nicola di Mira"],
+    (12,  7): ["Sant'Ambrogio di Milano"],
     (12, 31): ["Santa Ilaria"],
 }
 
@@ -841,6 +842,14 @@ def pentecost(year: int):
 def holy_trinity_sunday(year: int):
     return EASTER_DATES[year] + timedelta(7*7+7)
 
+def populate_pericopes_table(pericopes: list[tuple[str, float]], f, times: int, days: int) -> list[str]:
+    assert times >= 1
+    xs = f(pericopes, (days//times))*(times-1)
+    xs += f(pericopes, (days - (days//times)*(times-1)))
+    assert len(xs) == days, f"{len(xs)} != {days} ({times}, {days})"
+    return xs
+        
+
 class LiturgicalCalendar:
     def __init__(self, year: int = date.today().year) -> None:
         self.year = year
@@ -855,9 +864,12 @@ class LiturgicalCalendar:
         nt_pericopes_this_year = nt_pericopes_II if year % 2 == 0 else nt_pericopes_I
         self.NT_PERICOPES_TABLE = make_table(nt_pericopes_this_year, free_days, f"daily nt pericopes [{year}]", force_break=different_books)
         
-        self.PSALMS_PERICOPES_TABLE = make_table(psalms_pericopes, (free_days//4)*3, f"daily psalm pericopes (1/4) [{year}]", force_break=different_psalms, should_rebalance=True)*3
-        self.PSALMS_PERICOPES_TABLE += make_table(psalms_pericopes, (free_days - (free_days//4)*3)*3, f"daily psalm pericopes (rem) [{year}]", force_break=different_psalms, should_rebalance=True)
-        assert len(self.PSALMS_PERICOPES_TABLE) == free_days*3
+        N_READINGS_OF_PSALTER = 4
+        self.PSALMS_PERICOPES_TABLE = [
+            populate_pericopes_table(morning_psalms_pericopes, lambda xs, ds: make_table(xs, ds, f'psalms [morning, {year}]', force_break=different_psalms, should_rebalance=True), N_READINGS_OF_PSALTER, free_days),
+            populate_pericopes_table(day_psalms_pericopes, lambda xs, ds: make_table(xs, ds, f'psalms [midday, {year}]', force_break=different_psalms, should_rebalance=True), N_READINGS_OF_PSALTER, free_days),
+            populate_pericopes_table(evening_psalms_pericopes, lambda xs, ds: make_table(xs, ds, f'psalms [evening, {year}]', force_break=different_psalms, should_rebalance=True), N_READINGS_OF_PSALTER, free_days),
+        ]
     
     def populate_feast_dates(self):
         XMAS = christmas(self.year)
@@ -1282,7 +1294,7 @@ class LiturgicalCalendars:
 
         year_start = date(d.year, 1, 1)
         idx = (d - year_start).days - self.count_snf_days(year_start, d)
-        return _as_list(self[d.year].PSALMS_PERICOPES_TABLE[idx*3 + day_moment])
+        return _as_list(self[d.year].PSALMS_PERICOPES_TABLE[day_moment][idx])
 
 
 def _as_list(x) -> list[str]:
