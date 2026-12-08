@@ -25,6 +25,7 @@ def morning(d: date) -> str:
     gospel_text = get_book_text(gospel)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 0))
     psalms_text = get_book_text(psalms)
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
     color = cals.get_day_color(d)
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
@@ -38,7 +39,7 @@ def morning(d: date) -> str:
 
 
 <h3>SALMODIA [{psalms}]</h3>
-<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+<p style="width: fit-content; margin-inline: auto;"><em>{psalms_text}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
@@ -60,6 +61,7 @@ def midday(d: date) -> str:
     apostle_text = get_book_text(apostle)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 1))
     psalms_text = get_book_text(psalms)
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
     intercessions = '<br/>'.join(map(lambda x: f"{x}:&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][0]))
     color = cals.get_day_color(d)
     
@@ -73,7 +75,7 @@ def midday(d: date) -> str:
 <p>Credo nello Spirito Santo, la santa Chiesa cattolica, la comunione dei santi, la remissione dei peccati, la risurrezione della carne, la vita eterna. Amen.</p><br/>
 
 <h3>SALMODIA [{psalms}]</h3>
-<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+<p style="width: fit-content; margin-inline: auto;"><em>{psalms_text}</em></p><br/>
 
 <h2>LETTURA [{apostle}]</h2>
 <p>{apostle_text.replace('\n', '</p><p>')}</p><br/>
@@ -90,6 +92,7 @@ def evening(d: date) -> str:
     gospel_text = get_book_text(gospel)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 2))
     psalms_text = get_book_text(psalms)
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
     color = cals.get_day_color(d)
     intercessions = '<br/>'.join(map(lambda x: f"{x}:&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][1]))
     return f"""
@@ -104,7 +107,7 @@ def evening(d: date) -> str:
 
 
 <h3>SALMODIA [{psalms}]</h3>
-<p><em>{psalms_text.replace('\n\n', '<br/><br/>')}</em></p><br/>
+<p style="width: fit-content; margin-inline: auto;"><em>{psalms_text}</em></p><br/>
 
 <h2>EVANGELO [{gospel}]</h2>
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
