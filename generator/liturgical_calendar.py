@@ -56,6 +56,7 @@ SAINTS = {
     (10,  6): ["San Bruno di Colonia"],
     (10, 12): ["San Carlo Acutis"],
     (10, 12): ["Sant'Ignazio di Antiochia"],
+    (11,  4): ["San Carlo Borromeo"],
     (11,  9): ["Nettario di Egina"],
     (11, 11): ["San Martino di Tours"],
     (11, 15): ["Sant'Alberto Magno"],
