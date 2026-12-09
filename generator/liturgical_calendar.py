@@ -883,7 +883,7 @@ class LiturgicalCalendar:
         nt_pericopes_this_year = nt_pericopes_II if year % 2 == 0 else nt_pericopes_I
         self.NT_PERICOPES_TABLE = make_table(nt_pericopes_this_year, free_days, f"daily nt pericopes [{year}]", force_break=different_books)
         
-        N_READINGS_OF_PSALTER = 4
+        N_READINGS_OF_PSALTER = 3
         self.PSALMS_PERICOPES_TABLE = [
             populate_pericopes_table(morning_psalms_pericopes, lambda xs, ds: make_table(xs, ds, f'psalms [morning, {year}]', force_break=different_psalms, should_rebalance=True), N_READINGS_OF_PSALTER, free_days),
             populate_pericopes_table(day_psalms_pericopes, lambda xs, ds: make_table(xs, ds, f'psalms [midday, {year}]', force_break=different_psalms, should_rebalance=True), N_READINGS_OF_PSALTER, free_days),

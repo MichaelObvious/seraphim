@@ -25,7 +25,7 @@ def morning(d: date) -> str:
     gospel_text = get_book_text(gospel)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 0))
     psalms_text = get_book_text(psalms)
-    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>')
     color = cals.get_day_color(d)
     return f"""
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p><br/>
@@ -61,7 +61,7 @@ def midday(d: date) -> str:
     apostle_text = get_book_text(apostle)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 1))
     psalms_text = get_book_text(psalms)
-    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>')
     intercessions = '<br/>'.join(map(lambda x: f"{x}:&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][0]))
     color = cals.get_day_color(d)
     
@@ -92,7 +92,7 @@ def evening(d: date) -> str:
     gospel_text = get_book_text(gospel)
     psalms = merge_bible_citations(cals.get_psalms_of_day(d, 2))
     psalms_text = get_book_text(psalms)
-    psalms_text = psalms_text.replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
+    psalms_text = psalms_text.replace('\n\n', '<br/><br/>')
     color = cals.get_day_color(d)
     intercessions = '<br/>'.join(map(lambda x: f"{x}:&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em>", weekly_intercessions_2[(d.weekday()+1)%7][1]))
     return f"""
