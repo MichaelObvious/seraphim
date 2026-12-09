@@ -45,7 +45,7 @@ def morning(d: date) -> str:
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
 
 <br/>
-<p>
+<p style="text-align: left;">
 Singore Gesù Cristo, Fonte d'acqua viva.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
 Singore Gesù Cristo, Via, Verità e Vita.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
 Singore Gesù Cristo, Figlio del Dio vivente.&nbsp;&nbsp;&nbsp;&nbsp;<em>Kyrie, eleison.</em><br/>
@@ -81,7 +81,7 @@ def midday(d: date) -> str:
 <p>{apostle_text.replace('\n', '</p><p>')}</p><br/>
 
 <br/>
-<p>{intercessions}</p>
+<p style="text-align: left;">{intercessions}</p>
 <br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
@@ -113,7 +113,7 @@ def evening(d: date) -> str:
 <p>{gospel_text.replace('\n', '</p><p>')}</p><br/>
 
 <br/>
-<p>{intercessions}</p>
+<p style="text-align: left;">{intercessions}</p>
 <br/>
 
 <p><span style="color: {color}">N</span>el nome del Padre, del Figlio e dello Spirito Santo. Amen.</p>
